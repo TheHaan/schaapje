@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="nl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Bijbellezen met schaapje</title>
+<meta name="description" content="Lees elke dag uit de Bijbel, vink je verzen af en houd je schaapje gezond.">
+<meta name="theme-color" content="#d3e9f0">
+<meta name="apple-mobile-web-app-title" content="Schaapje">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="stylesheet" href="stijl.css">
+</head><body>
+<div id="balk"><svg id="mini" viewBox="0 40 240 190" aria-hidden="true"></svg><span id="balkt"></span><button id="verder2" type="button">Verder</button></div>
+<header>
+<div id="wei"><p id="nieuws" role="status" hidden></p><svg id="tafereel" viewBox="0 0 320 296" role="img" aria-label="Schaapje in de weide"></svg></div>
+<div id="stand"><div class="in">
+<h1 id="titel">Je schaapje komt eraan</h1><p id="tekst" aria-live="polite">Je vinkjes worden geladen.</p>
+<ul id="week" aria-label="Afgelopen zeven dagen"></ul>
+<button id="verder" type="button" disabled>Laden</button>
+<p id="cijfers"></p>
+</div></div>
+</header>
+<main class="in"><section id="installeer" hidden><h2>Zet het schaapje op je beginscherm</h2>
+<p>Doe dit voordat je begint. Je vinkjes in de browser gaan niet altijd mee naar de app.</p>
+<p><b>iPhone:</b> open deze pagina in Safari, tik op Deel en kies Zet op beginscherm.</p>
+<p><b>Android:</b> open deze pagina in Chrome, tik op het menu en kies Toevoegen aan startscherm of App installeren.</p></section><div id="lijst"></div>
+<div id="uitleg"><h2>Zo werkt het schaapje</h2><p>Eén afgevinkt vers per dag is genoeg. Elke dag zonder vinkje wordt het schaapje een stap zieker, en bij zeven stappen gaat het dood. Elke dag dat je wel leest, knapt het een stap op. De dag van vandaag telt pas mee als hij voorbij is.</p><h2>Zo groeit je kudde</h2><p>Elke 7 leesdagen komt er een schaapje bij, tot je er 10 hebt. Een gemiste dag telt niet mee, maar je raakt er geen leesdagen door kwijt. De schaapjes worden wel samen ziek en knappen samen weer op. Gaan ze dood, dan begin je opnieuw met één lammetje.</p></div>
+<section id="kopie"><h2>Je vinkjes bewaren</h2>
+<p>Je vinkjes staan alleen op dit toestel. Niemand anders kan ze zien. Verwijder je de app of wis je de browsergegevens, dan ben je ze kwijt. Maak daarom af en toe een reservekopie en bewaar die in een notitie. Met die kopie kun je ook overstappen naar een ander toestel.</p>
+<button type="button" class="knop" id="kopieer">Reservekopie kopiëren</button> <span id="kopied" class="tel"></span>
+<label for="plak">Reservekopie terugzetten</label><textarea id="plak" placeholder="Plak hier je reservekopie" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea>
+<button type="button" class="knop" id="zet">Terugzetten</button></section>
+</main>
+<div id="toast" role="status" hidden><span></span><button type="button">Ongedaan maken</button></div>
+<script src="app.js"></script>
+</body></html>

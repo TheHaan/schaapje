@@ -60,7 +60,7 @@ if(DIENST&&SLEUTEL){
   $('hknop').onclick=async()=>{if(bezig)return;bezig=true;toon();const aan=h.aan;zeg('Even geduld.');
     try{await(aan?zetUit():zetAan())}catch{zeg('Het lukt nu niet. Controleer je internet en probeer het opnieuw.')}
     bezig=false;toon();straks()};
-  $('htijd').onchange=()=>{if(!h.aan)return;h.tijd=+$('htijd').value;schrijf(h);toon();zeg(`Je krijgt voortaan om ${klok(h.tijd)} uur een melding als je dan nog niets hebt afgevinkt.`);straks()};
+  $('htijd').onchange=()=>{h.tijd=+$('htijd').value;schrijf(h);if(!h.aan)return;toon();zeg(`Je krijgt voortaan om ${klok(h.tijd)} uur een melding als je dan nog niets hebt afgevinkt.`);straks()};
   document.addEventListener('leesdag',e=>{laatste=e.detail;straks()});
   addEventListener('online',straks);
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)straks()});

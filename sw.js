@@ -1,5 +1,5 @@
 // Verhoog dit nummer bij elke wijziging, anders houden toestellen de oude versie.
-const VERSIE='schaapje-14';
+const VERSIE='schaapje-15';
 const BESTANDEN=['./','stijl.css','app.js','meldingen.js','manifest.webmanifest','icons/icon-180.png','icons/icon-192.png','icons/icon-512.png'];
 addEventListener('install',e=>e.waitUntil(caches.open(VERSIE).then(c=>c.addAll(BESTANDEN.map(b=>new Request(b,{cache:'reload'})))).then(()=>skipWaiting())));
 addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('schaapje-')&&x!==VERSIE).map(x=>caches.delete(x)))).then(()=>clients.claim())));

@@ -83,9 +83,16 @@ details[open]>summary::after{transform:rotate(225deg);margin-top:4px}
 #kopie{margin-top:34px;max-width:62ch}#kopie p{color:var(--soft);margin:0 0 12px}
 #kopie textarea{display:block;width:100%;height:84px;margin:6px 0 12px;padding:12px;font:16px/1.4 ui-rounded,"SF Pro Rounded",Nunito,system-ui,sans-serif;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:12px}
 #kopie label{display:block;margin-top:18px;font-weight:700}
-#installeer{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;margin-bottom:26px}
-#installeer h2{font-size:20px;margin:0 0 6px}#installeer p{margin:0 0 8px}#installeer p:last-child{margin:0}
 #balk{padding:calc(6px + env(safe-area-inset-top)) calc(14px + env(safe-area-inset-right)) 6px calc(14px + env(safe-area-inset-left))}
 .in{padding-inline:max(16px,env(safe-area-inset-left)) max(16px,env(safe-area-inset-right))}
 #toast{bottom:calc(18px + env(safe-area-inset-bottom))}
 html{scroll-padding-top:calc(84px + env(safe-area-inset-top))}
+
+#inst{display:block;width:100%;margin-top:34px}
+#instel{width:min(100%,520px);max-width:none;max-height:min(88dvh,720px);margin:auto auto 0;padding:20px 20px calc(24px + env(safe-area-inset-bottom));border:0;border-radius:28px 28px 0 0;background:var(--bg);color:var(--ink);overflow:auto;overscroll-behavior:contain}
+#instel::backdrop{background:#0007}body:has(#instel[open]){overflow:hidden}
+@media (min-width:600px){#instel{margin:auto;border-radius:28px}}
+.ikop{display:flex;align-items:center;justify-content:space-between;gap:12px}.ikop h2{font-size:25px}
+#herinner h3{display:flex;justify-content:space-between;align-items:baseline;margin:22px 0 0;font-size:19px}
+#herinner p{margin:10px 0 0}#hstatus:empty{display:none}#hstatus{font-weight:600}
+#herinner select{font:inherit;min-height:44px;padding:0 10px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}#herinner button:disabled{opacity:.6}

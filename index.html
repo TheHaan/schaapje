@@ -20,17 +20,23 @@
 <p id="cijfers"></p>
 </div></div>
 </header>
-<main class="in"><section id="installeer" hidden><h2>Zet het schaapje op je beginscherm</h2>
-<p>Doe dit voordat je begint. Je vinkjes in de browser gaan niet altijd mee naar de app.</p>
-<p><b>iPhone:</b> open deze pagina in Safari, tik op Deel en kies Zet op beginscherm.</p>
-<p><b>Android:</b> open deze pagina in Chrome, tik op het menu en kies Toevoegen aan startscherm of App installeren.</p></section><div id="lijst"></div>
+<main class="in"><div id="lijst"></div>
 <div id="uitleg"><h2>Zo werkt het schaapje</h2><p>Eén afgevinkt vers per dag is genoeg. Elke dag zonder vinkje wordt het schaapje een stap zieker, en bij zeven stappen gaat het dood. Elke dag dat je wel leest, knapt het een stap op. De dag van vandaag telt pas mee als hij voorbij is.</p><h2>Zo groeit je kudde</h2><p>Elke 7 leesdagen komt er een schaapje bij, tot je er 10 hebt. Een gemiste dag telt niet mee, maar je raakt er geen leesdagen door kwijt. De schaapjes worden wel samen ziek en knappen samen weer op. Gaan ze dood, dan begin je opnieuw met één lammetje.</p></div>
 <section id="kopie"><h2>Je vinkjes bewaren</h2>
 <p>Je vinkjes staan alleen op dit toestel. Niemand anders kan ze zien. Verwijder je de app of wis je de browsergegevens, dan ben je ze kwijt. Maak daarom af en toe een reservekopie en bewaar die in een notitie. Met die kopie kun je ook overstappen naar een ander toestel.</p>
 <button type="button" class="knop" id="kopieer">Reservekopie kopiëren</button> <span id="kopied" class="tel"></span>
 <label for="plak">Reservekopie terugzetten</label><textarea id="plak" placeholder="Plak hier je reservekopie" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea>
 <button type="button" class="knop" id="zet">Terugzetten</button></section>
+<button type="button" class="knop" id="inst" hidden>Instellingen</button>
 </main>
+<dialog id="instel" aria-labelledby="instelt"><div class="ikop"><h2 id="instelt">Instellingen</h2><button type="button" class="knop" id="iklaar">Klaar</button></div>
+<section id="herinner"><h3>Herinner mij <span class="tel" id="hstand">Uit</span></h3>
+<p>Je krijgt één melding op dagen dat je nog niets hebt afgevinkt.</p>
+<div class="rij"><label for="htijd">Tijd</label><select id="htijd"></select><button type="button" class="knop" id="hknop">Zet aan</button></div>
+<p id="hstatus" role="status"></p>
+<p class="niet"><b>Je privacy:</b> zet je dit aan, dan bewaart een programmaatje bij Cloudflare het meldingsadres van dit toestel, je gekozen tijd met tijdzone en de laatste dag dat je las. Geen naam, verzen of boeken. De melding komt binnen via de maker van je toestel of browser. Zet je dit uit, dan worden je gegevens gewist. In de reservekopie van Cloudflare verdwijnen ze na 7 dagen.</p>
+<p class="niet">Lees je zonder internet, dan kan er toch een melding komen.</p></section></dialog>
 <div id="toast" role="status" hidden><span></span><button type="button">Ongedaan maken</button></div>
+<script src="meldingen.js"></script>
 <script src="app.js"></script>
 </body></html>

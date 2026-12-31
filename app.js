@@ -441,6 +441,8 @@ function kop(){
   const bij=nieuws(s,sz).join('. ');if($('nieuws').textContent!==bij)$('nieuws').textContent=bij;$('nieuws').hidden=!bij;
   if(!klaar&&!s.begonnen){if(fout){$('titel').textContent='Laden lukt niet';$('tekst').textContent=fout}return}
   const[a,b]=woorden(s);$('titel').textContent=a;$('tekst').textContent=fout||b;
+  // meldingen.js geeft de laatste leesdag door als de herinnering aan staat
+  if(klaar)document.dispatchEvent(new CustomEvent('leesdag',{detail:Object.keys(st.dagen).filter(x=>st.dagen[x]>0&&x<=d).sort().pop()||''}));
   $('tafereel').setAttribute('aria-label',a);
   $('week').innerHTML=Array.from({length:7},(_,i)=>{const x=plus(d,i-6),ja=st.dagen[x]>0;return`<li class="${ja?'ja':''} ${i===6?'nu':''}"><i>${ja?VINK:''}</i><span aria-label="${ja?'gelezen':'niet gelezen'}">${['zo','ma','di','wo','do','vr','za'][uit(x).getDay()]}</span></li>`}).join('');
   const v=volgende(),n=st.dagen[d]||0;
@@ -515,7 +517,6 @@ function laad(){st=schoon(null);try{const x=pak(SL);if(x)st=schoon(JSON.parse(x)
 laad();klaar=true;kopieDatum();alles();
 // staat de app in twee vensters open, dan blijven die gelijk
 addEventListener('storage',e=>{if(e.key===SL||e.key===null){laad();alles()}});
-if(!(matchMedia('(display-mode:standalone)').matches||navigator.standalone))$('installeer').hidden=false;
 navigator.storage?.persist?.().catch(()=>{});
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
